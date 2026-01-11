@@ -4,7 +4,7 @@ Trezoa specific extension for beet, the borsh compatible de/serializer
 
 ## API
 
-Please find the [API docs here](https://metaplex-foundation.github.io/beet/docs/beet-trezoa).
+Please find the [API docs here](https://trezoaplex-foundation.github.io/beet/docs/beet-trezoa).
 
 ## GPA Builders
 

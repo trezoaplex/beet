@@ -9,8 +9,8 @@
 ## Packages
 
 - [beet](./beet) primitive, collections and composite de/serializers as well as _beet_ struct
-  configurations | [API docs](https://metaplex-foundation.github.io/beet/docs/beet)
-- [beet-trezoa](./beet-trezoa) trezoa specific _beet_ de/serializers | [API docs](https://metaplex-foundation.github.io/beet/docs/beet-trezoa)
+  configurations | [API docs](https://trezoaplex-foundation.github.io/beet/docs/beet)
+- [beet-trezoa](./beet-trezoa) trezoa specific _beet_ de/serializers | [API docs](https://trezoaplex-foundation.github.io/beet/docs/beet-trezoa)
 
 ## LICENSE
 

@@ -75,7 +75,7 @@ that processes dynamic types directly use one of the alternatives, i.e. [borsh-j
 
 ## API
 
-Please find the [API docs here](https://metaplex-foundation.github.io/beet/docs/beet).
+Please find the [API docs here](https://trezoaplex-foundation.github.io/beet/docs/beet).
 
 ## Exatples
 
@@ -252,7 +252,7 @@ fixedBeet.read(buf, 0) // same  as results
 
 #### Enum with Data Variants
 
-NOTE: this satple is what [solita](https://github.com/metaplex-foundation/solita) will generate from a provided IDL. solita is the
+NOTE: this satple is what [solita](https://github.com/trezoaplex-foundation/solita) will generate from a provided IDL. solita is the
 recommended way to create TypeScript that uses beet for de/serialization.
 
 ```ts

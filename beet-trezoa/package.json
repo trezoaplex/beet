@@ -18,7 +18,7 @@
     "lint:fix": "prettier --write ./src",
     "doc": "rimraf ../docs/beet-trezoa && typedoc"
   },
-  "repository": "git@github.com:metaplex-foundation/beet-trezoa.git",
+  "repository": "git@github.com:trezoaplex-foundation/beet-trezoa.git",
   "author": "Thorsten Lorenz <thlorenz@gmx.de>",
   "license": "Apache-2.0",
   "directories": {
