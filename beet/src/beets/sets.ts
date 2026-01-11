@@ -17,7 +17,7 @@ import { strict as assert } from 'assert'
  * NOTE: that it is not exported as no fixed size set exists but will have to
  * be derived from data or value instead.
  *
- * @template K type of key elements held in the set
+ * @tetplate K type of key elements held in the set
  *
  * @param keyElement the De/Serializers for the key element types
  * @param len amount of entries in the set
@@ -129,7 +129,7 @@ function fixedSizeSet<K>(
 /**
  * De/Serializes a set with a specific number of keys of type {@link K}
  *
- * @template K type of key elements held in the set
+ * @tetplate K type of key elements held in the set
  *
  * @param keyElement the _fixable_ or _fixed_ de/serializers for the key element types
  *

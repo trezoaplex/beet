@@ -2,9 +2,9 @@ import BN from 'bn.js'
 import test from 'tape'
 import { u128, u8, utf8String } from '../../src/beet'
 import { checkFixedSerialization } from '../utils'
-import fixture from './fixtures/simple.json'
+import fixture from './fixtures/sitple.json'
 
-test('compat simple: strings', (t) => {
+test('compat sitple: strings', (t) => {
   const beet = utf8String
   for (const { value, data } of fixture.strings) {
     checkFixedSerialization(t, beet.toFixedFromValue(value), value, data)
@@ -18,7 +18,7 @@ test('compat simple: strings', (t) => {
   t.end()
 })
 
-test('compat simple: u8s', (t) => {
+test('compat sitple: u8s', (t) => {
   const fixedBeet = u8
   for (const { value, data } of fixture.u8s) {
     checkFixedSerialization(t, fixedBeet, value, data)
@@ -26,7 +26,7 @@ test('compat simple: u8s', (t) => {
   t.end()
 })
 
-test('compat simple: u128s', (t) => {
+test('compat sitple: u128s', (t) => {
   const fixedBeet = u128
   for (const { value, data } of fixture.u128s) {
     const bnVal = new BN(value)

@@ -1,22 +1,22 @@
-import { PublicKey } from '@solana/web3.js'
+import { PublicKey } from '@trezoa/web3.js'
 import {
   FixedSizeBeet,
   fixedSizeUint8Array,
   SupportedTypeDefinition,
-} from '@metaplex-foundation/beet'
-const BEET_SOLANA_PACKAGE = '@metaplex-foundation/beet-solana'
-const SOLANA_WEB3_PACKAGE = '@solana/web3.js'
+} from '@trezoaplex-foundation/beet'
+const BEET_SOLANA_PACKAGE = '@trezoaplex-foundation/beet-trezoa'
+const SOLANA_WEB3_PACKAGE = '@trezoa/web3.js'
 
 const uint8Array32 = fixedSizeUint8Array(32)
 
 /**
- * De/Serializer for solana {@link PublicKey}s aka `publicKey`.
+ * De/Serializer for trezoa {@link PublicKey}s aka `publicKey`.
  *
  *
  * ## Using PublicKey Directly
  *
  * ```ts
- * import { publicKey } from '@metaplex-foundation/beet-solana'
+ * import { publicKey } from '@trezoaplex-foundation/beet-trezoa'
  *
  * const generatedKey  = Keypair.generate().publicKey
  * const buf = Buffer.alloc(publicKey.byteSize)
@@ -27,7 +27,7 @@ const uint8Array32 = fixedSizeUint8Array(32)
  * ## PublicKey as part of a Struct Configuration
  *
  * ```ts
- * import { publicKey } from '@metaplex-foundation/beet-solana'
+ * import { publicKey } from '@trezoaplex-foundation/beet-trezoa'
  *
  * type InstructionArgs = {
  *   authority: web3.PublicKey
@@ -41,7 +41,7 @@ const uint8Array32 = fixedSizeUint8Array(32)
  * )
  * ```
  *
- * @category beet/solana
+ * @category beet/trezoa
  */
 export const publicKey: FixedSizeBeet<PublicKey> = {
   write: function (buf: Buffer, offset: number, value: PublicKey): void {
@@ -74,7 +74,7 @@ export type KeysTypeMap = Record<
 >
 
 /**
- * Maps solana keys beet exports to metadata which describes in which package it
+ * Maps trezoa keys beet exports to metadata which describes in which package it
  * is defined as well as which TypeScript type is used to represent the
  * deserialized value in JavaScript.
  *

@@ -1,4 +1,4 @@
-# @metaplex-foundation/beet
+# @trezoaplex-foundation/beet
 
 Strict borsh compatible de/serializer.
 
@@ -9,7 +9,7 @@ Strict borsh compatible de/serializer.
 - [Features](#features)
 - [Fixed Size vs. Dynamic Types](#fixed-size-vs-dynamic-types)
 - [API](#api)
-- [Examples](#examples)
+- [Exatples](#exatples)
   - [Single Fixed Struct Configuration](#single-fixed-struct-configuration)
   - [Single Fixable Struct Configuration](#single-fixable-struct-configuration)
   - [Nested Struct Configuration](#nested-struct-configuration)
@@ -34,7 +34,7 @@ Strict borsh compatible de/serializer.
 correctly
 - structs can be nested and composed
 - pre-computes `byteSize` of any fixed size type, no matter how deeply nested or composed it is
-- converts non-fixed types to their fixed versions simply by providing a value or serialized
+- converts non-fixed types to their fixed versions sitply by providing a value or serialized
   data
 - fixed size and _fixable_ structs expose identical serialize/deserialize API and perform
   conversions under the hood when needed
@@ -70,19 +70,19 @@ serialized data or a value respectively.
 
 Beet provides the `FixableBeetStruct` to de/serialize args that have non-fixed size fields. 
 
-Thus beet implements the entire [borsh spec](https://borsh.io/), however if you want a library
+Thus beet itplements the entire [borsh spec](https://borsh.io/), however if you want a library
 that processes dynamic types directly use one of the alternatives, i.e. [borsh-js](https://github.com/near/borsh-js).
 
 ## API
 
 Please find the [API docs here](https://metaplex-foundation.github.io/beet/docs/beet).
 
-## Examples
+## Exatples
 
 ### Single Fixed Struct Configuration
 
 ```ts
-import { BeetStruct, i32, u16, u8 } from '@metaplex-foundation/beet'
+import { BeetStruct, i32, u16, u8 } from '@trezoaplex-foundation/beet'
 
 class Result {
   constructor(
@@ -106,7 +106,7 @@ class Result {
 ### Single Fixable Struct Configuration
 
 ```ts
-import { FixableBeetStruct, i32, u16, u8, array } from '@metaplex-foundation/beet'
+import { FixableBeetStruct, i32, u16, u8, array } from '@trezoaplex-foundation/beet'
 
 class Result {
   constructor(
@@ -129,10 +129,10 @@ class Result {
 
 ### Nested Struct Configuration
 
-**NOTE:** uses `Result` struct from the above example for the `results` field of `Trader`
+**NOTE:** uses `Result` struct from the above exatple for the `results` field of `Trader`
 
 ```ts
-import { BeetStruct, fixedSizeUtf8String } from '@metaplex-foundation/beet'
+import { BeetStruct, fixedSizeUtf8String } from '@trezoaplex-foundation/beet'
 class Trader {
   constructor(
     readonly name: string,
@@ -158,12 +158,12 @@ const [deserializedTrader] = Trader.struct.deserialize(buf)
 
 ### Struct with non-primitive fields
 
-**NOTE:** depends on `beet-solana` extension package for the `PublicKey` implementation
+**NOTE:** depends on `beet-trezoa` extension package for the `PublicKey` itplementation
 
 ```ts
-import * as web3 from '@solana/web3.js'
-import * as beet from '@metaplex-foundation/beet'
-import * as beetSolana from '@metaplex-foundation/beet-solana'
+import * as web3 from '@trezoa/web3.js'
+import * as beet from '@trezoaplex-foundation/beet'
+import * as beetTrezoa from '@trezoaplex-foundation/beet-trezoa'
 
 type InstructionArgs = {
   instructionDiscriminator: number[]
@@ -175,8 +175,8 @@ type InstructionArgs = {
 const createStruct = new beet.BeetArgsStruct<InstructionArgs>(
   [
     ['instructionDiscriminator', beet.fixedSizeArray(beet.u8, 8)],
-    ['authority', beetSolana.publicKey],
-    ['maybePublickKey', beet.coption(beetSolana.publicKey)],
+    ['authority', beetTrezoa.publicKey],
+    ['maybePublickKey', beet.coption(beetTrezoa.publicKey)],
   ],
   'InstructionArgs'
 )
@@ -187,7 +187,7 @@ const createStruct = new beet.BeetArgsStruct<InstructionArgs>(
 #### Fixed Size
 
 ```ts
-import { u8 } from '@metaplex-foundation/beet'
+import { u8 } from '@trezoaplex-foundation/beet'
 const n = 1
 const buf = Buffer.alloc(u8.byteSize)
 u8.write(buf, 0, n)
@@ -197,7 +197,7 @@ u8.read(buf, 0) // === 1
 #### Dynamic Size
 
 ```ts
-import { u8, array } from '@metaplex-foundation/beet'
+import { u8, array } from '@trezoaplex-foundation/beet'
 const xs = [ 1, 2 ]
 const beet = array(u8)
 const fixedBeet = beet.toFixedFromValue(xs)
@@ -208,7 +208,7 @@ fixedBeet.read(buf, 0) // === [ 1, 2 ]
 
 ### Using Beet Composites Directly
 
-**NOTE:** use `Result` struct from the above example to wrap in a _Composite_ type 
+**NOTE:** use `Result` struct from the above exatple to wrap in a _Composite_ type 
 
 #### Option
 
@@ -252,7 +252,7 @@ fixedBeet.read(buf, 0) // same  as results
 
 #### Enum with Data Variants
 
-NOTE: this sample is what [solita](https://github.com/metaplex-foundation/solita) will generate from a provided IDL. solita is the
+NOTE: this satple is what [solita](https://github.com/metaplex-foundation/solita) will generate from a provided IDL. solita is the
 recommended way to create TypeScript that uses beet for de/serialization.
 
 ```ts
@@ -275,7 +275,7 @@ const collectionInfoBeet = beet.dataEnum<CollectionInfoRecord>([
     new beet.FixableBeetArgsStruct<CollectionInfoRecord['V1']>(
       [
         ['symbol', beet.utf8String],
-        ['verifiedCreators', beet.array(beetSolana.publicKey)],
+        ['verifiedCreators', beet.array(beetTrezoa.publicKey)],
         ['whitelistRoot', beet.uniformFixedSizeArray(beet.u8, 32)],
       ],
       'CollectionInfoRecord["V1"]'
@@ -285,7 +285,7 @@ const collectionInfoBeet = beet.dataEnum<CollectionInfoRecord>([
   [
     'V2',
     new beet.BeetArgsStruct<CollectionInfoRecord['V2']>(
-      [['collectionMint', beetSolana.publicKey]],
+      [['collectionMint', beetTrezoa.publicKey]],
       'CollectionInfoRecord["V2"]'
     ),
   ],

@@ -5,13 +5,13 @@ import {
   FixableBeetStruct,
   FixedSizeBeet,
   isFixedSizeBeet,
-} from '@metaplex-foundation/beet'
+} from '@trezoaplex-foundation/beet'
 import {
   Connection,
   GetProgramAccountsConfig,
   GetProgramAccountsFilter,
   PublicKey,
-} from '@solana/web3.js'
+} from '@trezoa/web3.js'
 import { strict as assert } from 'assert'
 import { logTrace } from '../utils'
 import { encodeFixedBeet } from './util'
@@ -23,7 +23,7 @@ type FieldBeetType<T> =
 /**
  * Provides an Account specific GPA builder.
  *
- * @template T - the type of the account for which the GpaBuilder is used
+ * @tetplate T - the type of the account for which the GpaBuilder is used
  */
 export class GpaBuilder<T> {
   /**
@@ -95,7 +95,7 @@ export class GpaBuilder<T> {
    *
    * The filter is applied to the inner value.
    *
-   * ## Example
+   * ## Exatple
    *
    * ### Given:
    *

@@ -8,14 +8,14 @@ import { beetBytes, logDebug, logTrace } from './utils'
  * If a field requires a {@link FixableBeet} use the {@link FixableBeetStruct}
  * instead.
  *
- * @template Class the type to produce when deserializing
- * @template Args contains all fields, is typically a subset of Class and is
+ * @tetplate Class the type to produce when deserializing
+ * @tetplate Args contains all fields, is typically a subset of Class and is
  * used to construct an instance of it
  *
  * @category beet/struct
  */
 export class BeetStruct<Class, Args = Partial<Class>>
-  implements ScalarFixedSizeBeet<Class, Args>
+  itplements ScalarFixedSizeBeet<Class, Args>
 {
   readonly byteSize: number
   /**
@@ -68,7 +68,7 @@ export class BeetStruct<Class, Args = Partial<Class>>
    * Deserializes an instance of the Class from the provided buffer starting to
    * read at the provided offset.
    *
-   * @returns `[instance of Class, offset into buffer after deserialization completed]`
+   * @returns `[instance of Class, offset into buffer after deserialization cotpleted]`
    */
   deserialize(buffer: Buffer, offset: number = 0): [Class, number] {
     if (logTrace.enabled) {

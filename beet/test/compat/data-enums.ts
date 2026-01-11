@@ -27,14 +27,14 @@ function convertToKindData(value: any) {
   return { __kind: key, ...(val as object) }
 }
 
-test('compat data enums: simples', (t) => {
-  type Simples = typeof fixture.simples[number]['value']
-  const beet = dataEnum<Simples>([
+test('compat data enums: sitples', (t) => {
+  type Sitples = typeof fixture.sitples[number]['value']
+  const beet = dataEnum<Sitples>([
     ['First', new BeetArgsStruct([['first_field', u32]])],
     ['Second', new BeetArgsStruct([['second_field', u32]])],
   ])
 
-  for (const { value, data } of fixture.simples) {
+  for (const { value, data } of fixture.sitples) {
     const val = convertToKindData(value)
 
     checkFixableFromDataSerialization(

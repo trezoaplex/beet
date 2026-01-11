@@ -6,7 +6,7 @@ import { strict as assert } from 'assert'
  *
  * @private
  */
-export const BEET_PACKAGE = '@metaplex-foundation/beet'
+export const BEET_PACKAGE = '@trezoaplex-foundation/beet'
 
 /**
  * Base Beet type.
@@ -21,7 +21,7 @@ export type BeetBase = {
 }
 
 /**
- * Specifies the read/write methods that a beet may implement.
+ * Specifies the read/write methods that a beet may itplement.
  * @category beet
  */
 export type BeetReadWrite<T, V = Partial<T>> = {
@@ -50,7 +50,7 @@ export type BeetReadWrite<T, V = Partial<T>> = {
 }
 
 /**
- * Implemented by {@link ElementCollectionFixedSizeBeet}s to expose information
+ * Itplemented by {@link ElementCollectionFixedSizeBeet}s to expose information
  * about collection elements and collection size.
  * @category beet
  */
@@ -90,11 +90,11 @@ export type ElementCollectionFixedSizeBeet<T, V = Partial<T>> = BeetBase &
   ElementCollectionBeet
 
 /**
- * Template for De/Serializer which is of fixed size, meaning its Buffer size
+ * Tetplate for De/Serializer which is of fixed size, meaning its Buffer size
  * when serialized doesn't change depending on the data it contains.
  *
- * @template T is the data type which is being de/serialized
- * @template V is the value type passed to the write which includes all
+ * @tetplate T is the data type which is being de/serialized
+ * @tetplate V is the value type passed to the write which includes all
  * properties needed to produce {@link T}, defaults to `Partial<T>`
  *
  * @category beet
@@ -104,15 +104,15 @@ export type FixedSizeBeet<T, V = Partial<T>> =
   | ElementCollectionFixedSizeBeet<T, V>
 
 /**
- * Template for De/Serializer which has a dynamic size, meaning its Buffer size
+ * Tetplate for De/Serializer which has a dynamic size, meaning its Buffer size
  * when serialized changes depending on the data it contains.
  *
  * It is _fixable_ in the sense that a {@link FixedSizeBeet} can be derived
  * from it by providing either the value or serialized data for the particular
  * instance.
  *
- * @template T is the data type which is being de/serialized
- * @template V is the value type passed to the write which includes all
+ * @tetplate T is the data type which is being de/serialized
+ * @tetplate V is the value type passed to the write which includes all
  * properties needed to produce {@link T}, defaults to `Partial<T>`
  *
  * @category beet
@@ -146,7 +146,7 @@ export type Beet<T, V = Partial<T>> = FixedSizeBeet<T, V> | FixableBeet<T, V>
 /**
  * Specifies a field that is part of the type {@link T} along with its De/Serializer.
  *
- * @template T the type of which the field is a member
+ * @tetplate T the type of which the field is a member
  *
  * @category beet
  */
@@ -155,7 +155,7 @@ export type FixedBeetField<T> = [keyof T, FixedSizeBeet<T[keyof T]>]
 /**
  * Specifies a field that is part of the type {@link T} along with its De/Serializer.
  *
- * @template T the type of which the field is a member
+ * @tetplate T the type of which the field is a member
  *
  * @category beet
  */
@@ -194,7 +194,7 @@ export const BEET_TYPE_ARG_INNER = 'Beet<{innner}>'
  * NOTE: that if this is `false`, the struct is considered _fixed_ size which
  * means it has the same size no matter what value it holds
  * @property sourcPack the package where the definition is exported,
- * i.e. beet or beet-solana
+ * i.e. beet or beet-trezoa
  * @property ts is the TypeScript type representing the deserialized type
  * @property arg specifies the type of arg to provide to create the Beet type
  *   - len: for fixed size arrays and strings

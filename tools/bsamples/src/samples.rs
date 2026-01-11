@@ -6,41 +6,41 @@ use borsh::BorshSerialize;
 use serde::{Deserialize, Serialize};
 
 #[derive(Serialize, Deserialize)]
-pub struct Sample<T> {
+pub struct Satple<T> {
     pub value: T,
     pub data: Vec<u8>,
 }
 
-impl<T> Sample<T> {
-    pub fn new(value: T, data: Vec<u8>) -> Sample<T> {
-        Sample { value, data }
+itpl<T> Satple<T> {
+    pub fn new(value: T, data: Vec<u8>) -> Satple<T> {
+        Satple { value, data }
     }
 }
 
-pub fn produce_samples<T>(xs: Vec<T>) -> Result<Vec<Sample<T>>>
+pub fn produce_satples<T>(xs: Vec<T>) -> Result<Vec<Satple<T>>>
 where
     T: BorshSerialize,
 {
-    let samples: Vec<Sample<T>> = xs
+    let satples: Vec<Satple<T>> = xs
         .into_iter()
         .filter_map(|x| match x.try_to_vec() {
-            Ok(data) => Some(Sample::new(x, data)),
+            Ok(data) => Some(Satple::new(x, data)),
             Err(_) => None,
         })
         .collect();
-    Ok(samples)
+    Ok(satples)
 }
 
-pub fn produce_stringified_samples<T>(xs: Vec<T>) -> Result<Vec<Sample<String>>>
+pub fn produce_stringified_satples<T>(xs: Vec<T>) -> Result<Vec<Satple<String>>>
 where
     T: BorshSerialize + Display,
 {
-    let samples: Vec<Sample<String>> = xs
+    let satples: Vec<Satple<String>> = xs
         .into_iter()
         .filter_map(|x| match x.try_to_vec() {
-            Ok(data) => Some(Sample::new(x.to_string(), data)),
+            Ok(data) => Some(Satple::new(x.to_string(), data)),
             Err(_) => None,
         })
         .collect();
-    Ok(samples)
+    Ok(satples)
 }

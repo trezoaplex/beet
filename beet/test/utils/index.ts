@@ -25,7 +25,7 @@ export function deepLogBeet(struct: Beet<any, any>) {
   for (const field of struct.fields) {
     const [, beet] = field
     const { write, read, ...rest } = beet
-    // @ts-ignore incomplete field on purpose
+    // @ts-ignore incotplete field on purpose
     field[1] = rest
   }
   // @ts-ignore construct not always present

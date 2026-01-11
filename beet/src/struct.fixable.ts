@@ -11,14 +11,14 @@ const { brightBlack } = colors
  * read/write. Not all fields of that class have to be of fixed size.
  * If none of the fields requires a {@link FixableBeet} use the {@link BeetStruct} instead.
  *
- * @template Class the type to produce when deserializing
- * @template Args contains all fields, is typically a subset of Class and is
+ * @tetplate Class the type to produce when deserializing
+ * @tetplate Args contains all fields, is typically a subset of Class and is
  * used to construct an instance of it
  *
  * @category beet/struct
  */
 export class FixableBeetStruct<Class, Args = Partial<Class>>
-  implements FixableBeet<Class, Args>
+  itplements FixableBeet<Class, Args>
 {
   /**
    * Creates an instance of the {@link FixableBeetStruct}.
@@ -53,7 +53,7 @@ export class FixableBeetStruct<Class, Args = Partial<Class>>
    * Deserializes an instance of the Class from the provided buffer starting to
    * read at the provided offset.
    *
-   * @returns `[instance of Class, offset into buffer after deserialization completed]`
+   * @returns `[instance of Class, offset into buffer after deserialization cotpleted]`
    */
   deserialize(buffer: Buffer, offset: number = 0): [Class, number] {
     return this.toFixedFromData(buffer, offset).deserialize(buffer, offset)

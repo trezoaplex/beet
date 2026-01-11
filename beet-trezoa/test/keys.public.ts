@@ -1,6 +1,6 @@
-import { FixedSizeBeet } from '@metaplex-foundation/beet'
-import { PublicKey, Keypair } from '@solana/web3.js'
-import { publicKey } from '../src/beet-solana'
+import { FixedSizeBeet } from '@trezoaplex-foundation/beet'
+import { PublicKey, Keypair } from '@trezoa/web3.js'
+import { publicKey } from '../src/beet-trezoa'
 import test from 'tape'
 
 function checkCases(

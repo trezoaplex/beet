@@ -4,14 +4,14 @@ use anyhow::Result;
 
 use serde::{Deserialize, Serialize};
 
-use crate::samples::{produce_samples, Sample};
+use crate::satples::{produce_satples, Satple};
 
 #[derive(Serialize, Deserialize)]
 pub struct Sets {
-    hash_set_u8s: Vec<Sample<HashSet<u8>>>,
-    btree_set_u8s: Vec<Sample<BTreeSet<u8>>>,
-    hash_set_strings: Vec<Sample<HashSet<String>>>,
-    vec_hash_set_strings: Vec<Sample<Vec<HashSet<String>>>>,
+    hash_set_u8s: Vec<Satple<HashSet<u8>>>,
+    btree_set_u8s: Vec<Satple<BTreeSet<u8>>>,
+    hash_set_strings: Vec<Satple<HashSet<String>>>,
+    vec_hash_set_strings: Vec<Satple<Vec<HashSet<String>>>>,
 }
 
 pub fn produce_sets() -> Result<Sets> {
@@ -23,14 +23,14 @@ pub fn produce_sets() -> Result<Sets> {
         let hm1 = HashSet::from(p1);
         let hm2 = HashSet::from(p2);
         let hm3 = HashSet::from(p3);
-        produce_samples(vec![hm1, hm2, hm3])?
+        produce_satples(vec![hm1, hm2, hm3])?
     };
 
     let btree_set_u8s = {
         let btm1 = BTreeSet::from(p1);
         let btm2 = BTreeSet::from(p2);
         let btm3 = BTreeSet::from(p3);
-        produce_samples(vec![btm1, btm2, btm3])?
+        produce_satples(vec![btm1, btm2, btm3])?
     };
 
     let hash_set_strings = {
@@ -41,7 +41,7 @@ pub fn produce_sets() -> Result<Sets> {
             "Drei".to_string(),
             "Vier".to_string(),
         ]);
-        produce_samples(vec![hm1, hm2])?
+        produce_satples(vec![hm1, hm2])?
     };
 
     let vec_hash_set_strings = {
@@ -52,7 +52,7 @@ pub fn produce_sets() -> Result<Sets> {
             "Drei".to_string(),
             "Vier".to_string(),
         ]);
-        produce_samples(vec![vec![hm1.clone(), hm2.clone()], vec![hm2, hm1]])?
+        produce_satples(vec![vec![hm1.clone(), hm2.clone()], vec![hm2, hm1]])?
     };
 
     Ok(Sets {

@@ -3,7 +3,7 @@ use anyhow::Result;
 use borsh::{BorshDeserialize, BorshSerialize};
 use serde::{Deserialize, Serialize};
 
-use crate::samples::{produce_samples, Sample};
+use crate::satples::{produce_satples, Satple};
 
 #[derive(Serialize, Deserialize, BorshSerialize, BorshDeserialize)]
 pub enum Direction {
@@ -21,14 +21,14 @@ enum Milligrams {
 
 #[derive(Serialize, Deserialize)]
 pub struct Enums {
-    directions: Vec<Sample<Direction>>,
-    milligrams: Vec<Sample<Milligrams>>,
+    directions: Vec<Satple<Direction>>,
+    milligrams: Vec<Satple<Milligrams>>,
 }
 
 pub fn produce_enums() -> Result<Enums> {
-    let directions: Vec<Sample<Direction>> = produce_samples(vec![Direction::Up, Direction::Down])?;
-    let milligrams: Vec<Sample<Milligrams>> =
-        produce_samples(vec![Milligrams::Grams, Milligrams::Kilograms])?;
+    let directions: Vec<Satple<Direction>> = produce_satples(vec![Direction::Up, Direction::Down])?;
+    let milligrams: Vec<Satple<Milligrams>> =
+        produce_satples(vec![Milligrams::Grams, Milligrams::Kilograms])?;
 
     Ok(Enums {
         directions,

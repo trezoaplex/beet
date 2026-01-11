@@ -1,22 +1,22 @@
 {
   "scripts": {
-    "build": "(cd ./beet && yarn build) && (cd ./beet-solana && yarn build)",
+    "build": "(cd ./beet && yarn build) && (cd ./beet-trezoa && yarn build)",
     "postinstall": "patch-package",
-    "test": "yarn test:beet && yarn test:beet-solana",
+    "test": "yarn test:beet && yarn test:beet-trezoa",
     "test:beet": "cd ./beet && yarn test && yarn test:browser",
-    "test:beet-solana": "cd ./beet-solana && yarn test",
-    "doc": "(cd ./beet && yarn doc); (cd ./beet-solana && yarn doc)",
+    "test:beet-trezoa": "cd ./beet-trezoa && yarn test",
+    "doc": "(cd ./beet && yarn doc); (cd ./beet-trezoa && yarn doc)",
     "doc:update": "./sh/update-docs",
     "patch:minipass": "patch-package tap-parser/minipass"
   },
   "workspaces": {
     "packages": [
       "beet",
-      "beet-solana"
+      "beet-trezoa"
     ]
   },
-  "author": "Metaplex Maintainers <contact@metaplex.com>",
-  "homepage": "https://metaplex.com",
+  "author": "Trezoaplex Maintainers <contact@trezoaplex.com>",
+  "homepage": "https://trezoaplex.com",
   "repository": {
     "url": "https://github.com/metaplex/beet.git"
   },

@@ -6,13 +6,13 @@ import {
   u16,
   u8,
   utf8String,
-} from '@metaplex-foundation/beet'
+} from '@trezoaplex-foundation/beet'
 import {
   GetProgramAccountsConfig,
   GetProgramAccountsFilter,
   MemcmpFilter,
   PublicKey,
-} from '@solana/web3.js'
+} from '@trezoa/web3.js'
 import base58 from 'bs58'
 import * as util from 'util'
 
@@ -53,7 +53,7 @@ export function withDecodedBytes(config: GetProgramAccountsConfig) {
 }
 
 // -----------------
-// Sample Structs
+// Satple Structs
 // -----------------
 export type ResultsArgs = Pick<Results, 'win' | 'totalWin' | 'losses'>
 export class Results {

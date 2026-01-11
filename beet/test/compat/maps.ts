@@ -114,7 +114,7 @@ test('compat maps top level: Vec<HashMap<string, i64>>', (t) => {
     })
   }
 
-  // NOTE: this checks deserialization only as it turned out complex enough
+  // NOTE: this checks deserialization only as it turned out cotplex enough
   // already to set up this test
   const beet = array(map(utf8String, i64))
   for (const { value, data } of fixture.vec_hash_map_string_i64s) {

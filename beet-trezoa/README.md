@@ -1,14 +1,14 @@
-# @metaplex-foundation/beet-solana
+# @trezoaplex-foundation/beet-trezoa
 
-Solana specific extension for beet, the borsh compatible de/serializer
+Trezoa specific extension for beet, the borsh compatible de/serializer
 
 ## API
 
-Please find the [API docs here](https://metaplex-foundation.github.io/beet/docs/beet-solana).
+Please find the [API docs here](https://metaplex-foundation.github.io/beet/docs/beet-trezoa).
 
 ## GPA Builders
 
-solana-beet uses `beet`s knowledge about account layouts to provide `GpaBuilder`s for
+trezoa-beet uses `beet`s knowledge about account layouts to provide `GpaBuilder`s for
 them which allow to filter by account data size and content.
 
 1. Create a GPA Builder via `const gpaBuilder = GpaBuilder.fromStruct(programId, accountStruct)`
@@ -16,9 +16,9 @@ them which allow to filter by account data size and content.
 3. execute `gpaBuilder.run(connection)` which will return all accounts matching the specified
 filters
 
-### Examples
+### Exatples
 
-#### Simple struct with primitives
+#### Sitple struct with primitives
 
 ```ts
 export type ResultsArgs = Pick<Results, 'win' | 'totalWin' | 'losses'>
@@ -47,7 +47,7 @@ const accounts = await gpaBuilder
   .run()
 ```
 
-#### Matching on Complete Nested Struct
+#### Matching on Cotplete Nested Struct
 
 _Using `Results` struct from above_
 
@@ -103,15 +103,15 @@ const account = await gpaBuilder
 
 ## PublicKey
 
-solana-beet provides a de/serializer for solana public keys.
+trezoa-beet provides a de/serializer for trezoa public keys.
 They can either be used directly or as part of a struct.
 
-### Examples
+### Exatples
 
 #### Using PublicKey Directly
 
 ```ts
-import { publicKey } from '@metaplex-foundation/beet-solana'
+import { publicKey } from '@trezoaplex-foundation/beet-trezoa'
 
 const generatedKey  = Keypair.generate().publicKey
 const buf = Buffer.alloc(publicKey.byteSize)
@@ -122,9 +122,9 @@ beet.read(buf, 0) // same as generatedKey
 #### PublicKey as part of a Struct Configuration
 
 ```ts
-import * as web3 from '@solana/web3.js'
-import * as beet from '@metaplex-foundation/beet'
-import * as beetSolana from '@metaplex-foundation/beet-solana'
+import * as web3 from '@trezoa/web3.js'
+import * as beet from '@trezoaplex-foundation/beet'
+import * as beetTrezoa from '@trezoaplex-foundation/beet-trezoa'
 
 type InstructionArgs = {
   authority: web3.PublicKey
@@ -132,7 +132,7 @@ type InstructionArgs = {
 
 const createStruct = new beet.BeetArgsStruct<InstructionArgs>(
   [
-    ['authority', beetSolana.publicKey]
+    ['authority', beetTrezoa.publicKey]
   ],
   'InstructionArgs'
 )

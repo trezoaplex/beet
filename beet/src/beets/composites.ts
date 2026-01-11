@@ -14,7 +14,7 @@ import { fixBeetFromData, fixBeetFromValue } from '../beet.fixable'
 /**
  * Represents the Rust Option type {@link T}.
  *
- * @template T inner option type
+ * @tetplate T inner option type
  *
  * @category beet/option
  */
@@ -44,7 +44,7 @@ export function isNoneBuffer(buf: Buffer, offset: number) {
  * The de/serialized type is prefixed with `0`.
  * This matches the `COption::None` type borsh representation.
  *
- * @template T inner option type
+ * @tetplate T inner option type
  * @param description the description of the inner type
  *
  * @category beet/option
@@ -77,7 +77,7 @@ export function coptionNone<T>(description: string): FixedSizeBeet<COption<T>> {
  * The de/serialized type is prefixed with `1`.
  * This matches the `COption::Some` type borsh representation.
  *
- * @template T inner option type
+ * @tetplate T inner option type
  * @param inner the De/Serializer for the inner type
  *
  * @category beet/composite
@@ -126,7 +126,7 @@ export function coptionSome<T>(
  * and with `0` if not.
  * This matches the `COption` type borsh representation.
  *
- * @template T inner option type
+ * @tetplate T inner option type
  * @param inner the De/Serializer for the inner type
  *
  * @category beet/composite

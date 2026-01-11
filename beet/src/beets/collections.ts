@@ -16,7 +16,7 @@ import { fixBeetFromData, fixBeetFromValue } from '../beet.fixable'
  * De/Serializes an array with a specific number of elements of type {@link T}
  * which all have the same size.
  *
- * @template T type of elements held in the array
+ * @tetplate T type of elements held in the array
  *
  * @param element the De/Serializer for the element type
  * @param len the number of elements in the array
@@ -74,7 +74,7 @@ export function uniformFixedSizeArray<T, V = Partial<T>>(
  * De/Serializes an array with a specific number of elements of type {@link T}
  * which do not all have the same size.
  *
- * @template T type of elements held in the array
+ * @tetplate T type of elements held in the array
  *
  * @param elements the De/Serializers for the element types
  * @param elementsByteSize size of all elements in the array combined
@@ -128,7 +128,7 @@ export function fixedSizeArray<T, V = Partial<T>>(
  * Wraps an array De/Serializer with with elements of type {@link T} which do
  * not all have the same size.
  *
- * @template T type of elements held in the array
+ * @tetplate T type of elements held in the array
  *
  * @param element the De/Serializer for the element types
  *

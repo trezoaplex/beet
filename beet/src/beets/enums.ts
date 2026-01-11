@@ -83,8 +83,8 @@ export function fixedScalarEnum<T, V = Partial<T>>(
  * Represents an {@link Enum} type which contains fixed size data and whose
  * data is uniform across all variants.
  *
- * @template Kind the enum variant, i.e. `Color.Red`
- * @template Data the data value, i.e. '#f00'
+ * @tetplate Kind the enum variant, i.e. `Color.Red`
+ * @tetplate Data the data value, i.e. '#f00'
  *
  * @category beet/composite
  */
@@ -94,7 +94,7 @@ export type UniformDataEnum<Kind, Data> = { kind: Kind & number; data: Data }
  * The main difference to a Rust enum is that the type of data has to be the
  * same for all enum variants.
  *
- * @template T inner enum data type
+ * @tetplate T inner enum data type
  *
  * @param inner the De/Serializer for the data type
  *
@@ -158,17 +158,17 @@ function enumDataVariantBeet<Kind, T, V = Partial<T>>(
  * NOTE: only structs, i.e. {@link BeetArgsStruct} and
  * {@link FixableBeetArgsStruct} are supported as the data of each enum variant.
  *
- * ## Example
+ * ## Exatple
  *
  * ```ts
- * type Simple = {
+ * type Sitple = {
  *   First: { n1: number }
  *   Second: { n2: number }
  * }
  *
- * const beet = dataEnum<Simple>([
- *   ['First', new BeetArgsStruct<Simple['First']>([['n1', u32]])],
- *   ['Second', new BeetArgsStruct<Simple['Second']>([['n2', u32]])],
+ * const beet = dataEnum<Sitple>([
+ *   ['First', new BeetArgsStruct<Sitple['First']>([['n1', u32]])],
+ *   ['Second', new BeetArgsStruct<Sitple['Second']>([['n2', u32]])],
  * ])
  * ```
  *

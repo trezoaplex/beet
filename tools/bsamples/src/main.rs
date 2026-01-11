@@ -8,7 +8,7 @@ use enums::produce_enums;
 use maps::produce_maps;
 use options::produce_options;
 use sets::produce_sets;
-use simple::produce_simple;
+use sitple::produce_sitple;
 use tuples::produce_tuples;
 use vecs::produce_vecs;
 
@@ -17,9 +17,9 @@ mod data_enums;
 mod enums;
 mod maps;
 mod options;
-mod samples;
+mod satples;
 mod sets;
-mod simple;
+mod sitple;
 mod tuples;
 mod vecs;
 
@@ -31,13 +31,13 @@ fn try_from_slice_unchecked<T: BorshDeserialize>(data: &[u8]) -> Result<T> {
 }
 
 fn main() -> Result<()> {
-    // NOTE: needs to be run from ./tools/bsamples
+    // NOTE: needs to be run from ./tools/bsatples
     let data_dir = "../../beet/test/compat/fixtures";
 
     {
-        let simple_json = serde_json::to_string_pretty(&produce_simple()?)?;
-        let mut simple_file = File::create(format!("{}/simple.json", data_dir))?;
-        simple_file.write_all(simple_json.as_bytes())?;
+        let sitple_json = serde_json::to_string_pretty(&produce_sitple()?)?;
+        let mut sitple_file = File::create(format!("{}/sitple.json", data_dir))?;
+        sitple_file.write_all(sitple_json.as_bytes())?;
     }
 
     {
