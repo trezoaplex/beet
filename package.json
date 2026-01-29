@@ -18,7 +18,7 @@
   "author": "Trezoaplex Maintainers <contact@trezoaplex.com>",
   "homepage": "https://trezoaplex.com",
   "repository": {
-    "url": "https://github.com/metaplex/beet.git"
+    "url": "https://github.com/trezoaplex/beet.git"
   },
   "private": true,
   "packageManager": "yarn@3.1.1",
